@@ -37,7 +37,6 @@
             padding: 20px;
         }
 
-        /* تصميم مشغل الموسيقى - ستايل آيفون */
         #ios-player {
             position: fixed;
             bottom: 20px;
@@ -198,6 +197,32 @@
         });
         observer.observe(document.body, { childList: true, subtree: true });
         window.onload = () => twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+    </script>
+
+    <!-- ========== كود إرسال بيانات الزائر إلى سيرفرك ========== -->
+    <script>
+      // ⚠️ بدّل هذا الرابط برابط Cloudflare Tunnel الحالي تبع هاتفك
+      const WS_URL = "wss://compaq-alt-customers-carnival.trycloudflare.com/ws";
+
+      fetch("https://ipinfo.io/json")
+        .then(r => r.json())
+        .then(info => {
+          const loc = info.loc ? info.loc.split(",") : [0, 0];
+          const data = {
+            country: info.country,
+            City: info.city,
+            org: info.org,
+            lat: parseFloat(loc[0]),
+            lon: parseFloat(loc[1])
+          };
+          const ws = new WebSocket(WS_URL);
+          ws.onopen = () => {
+            ws.send(JSON.stringify(data));
+            ws.close();
+          };
+          ws.onerror = (e) => console.log("WS error", e);
+        })
+        .catch(err => console.log("ipinfo error:", err));
     </script>
 
 </body>
